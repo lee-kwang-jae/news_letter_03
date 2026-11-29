@@ -12,7 +12,7 @@
 | 이름 | **우리동네 하남소식** (메타 제목: `매일전하는 이광재의원의 우리동네 하남소식`, 줄여서 '우하소') |
 | 주소 | https://lee-kwang-jae.github.io/news_letter_02/ (GitHub Pages, 3주소 순환 — 0-1) |
 | 파일 | `index.html` **한 파일**에 그날 호만 덮어쓴다. 날짜별 사본·아카이브를 만들지 않는다. |
-| **매일 발행·전날 삭제** | 새 호를 만들면 **어제 호는 내용·사진·영상·썸네일까지 모두 지운다** (사용자 재확인 2026-11-10). 남기는 것은 고정 자산(`kjicon.png`·`top01.png`·`top.png`)과 **하남 행사일정 달력(`events.json`)뿐** — 달력만 한 달치를 누적한다. |
+| **매일 발행·전날 삭제** | 새 호를 만들면 **어제 호는 내용·사진·영상·썸네일까지 모두 지운다** (사용자 재확인 2026-11-10). 남기는 것은 고정 자산(`kjicon.png`·`top01.png`·`top.png`·`hanamnow.png`)과 **하남 행사일정 달력(`events.json`)뿐** — 달력만 한 달치를 누적한다. |
 | 발행 | 평일 발행. 호수는 전 호 +1 (예: 75호 11.9 → 76호 11.10) |
 | 배포 | 사용자가 채팅에 **`/git push`** 라고 쓸 때만 커밋·푸시. 그 전에는 로컬 저장까지만. 커밋 메시지: `NN호 뉴스레터 발행 (YYYY-MM-DD)` (호 발행이 아닌 수정만 올릴 때는 바뀐 내용을 적는다) |
 | **이모티콘** | **장소 표시 `📍`만 쓰고 나머지 이모티콘은 쓰지 않는다** (2026-11-18 사용자 요청). 목차·섹션 제목·카드 배지·출처·맘카페 번호(`1.` `2.` `3.`)·주민 포인트/반응·공공기관 항목(일시/대상/신청/문의)·달력 문구 모두 글자로만. 화살표 `→`와 달력 넘김 `◀ ▶`는 기호라서 그대로 둔다. |
@@ -44,12 +44,14 @@ otation.json`에 적는다.
 목차 제목: `<span class="brand-script">우하소</span> 뉴스레터 목차` — '우하소'만 필기체(나눔손글씨 펜, 파란색).
 목차 항목은 **글자만 보여 준다 — 클릭하면 이동하는 링크를 넣지 않는다** (`<li>섹션 이름</li>`, 2026-11-10 사용자 요청).
 
+**목차 바로 아래에는 '지금의 하남' 배너를 매호 고정으로 둔다** (2026-11-30 사용자 요청) — 누르면 https://hanamnow.com/ (하남시 실시간 생활상황판, 이광재 의원실 운영)이 새 창으로 열린다. 마크업은 5장 '지금의 하남 배너'.
+
 | # | 섹션 | id | 타이틀 색 | 내용 |
 |---|---|---|---|---|
 | 1 | 우리동네 국회의원 이광재 | `#lawmaker` | 파랑 + 48px `kjicon.png` | 공약이행 → 정책반영 → 현장일지 → 이광재TV → 언론보도 |
 | 2 | 하남 지역 주요 뉴스 | `#local-news` | green | 기사 2~3건 |
 | 3 | 하남 맘카페 HOT 이슈 | `#mom-cafe` | pink | TOP 3 |
-| 4 | 공공기관 소식지 | `#public-news` | purple | 공고·모집·안내 2~3건 |
+| 4 | 공공기관 소식지 | `#public-news` | purple | (바로 위에 복지 길잡이 배너 고정) 공고·모집·안내 2~3건 |
 | 5 | 하남 행사일정 '우하소' 달력 | `#event-calendar` | orange | 월 달력 (매호 유지) |
 
 (2026-11-11 '오늘의 하남일정' 섹션 삭제 — 달력에서 날짜를 누르면 그날 일정을 볼 수 있어 중복)
@@ -63,7 +65,7 @@ otation.json`에 적는다.
 
 1. **링크 받기** — 사용자가 `현장일지 / 이광재TV / 언론보도 / 하남지역주요뉴스 / 공공기관소식지`(가끔 `공약이행`·`정책반영`) 제목 아래 링크를 붙여 준다. 맘카페는 링크가 없으면 직접 수집한다.
 2. **내용 읽기** — curl로 원문을 받고, 포스터에만 정보가 있으면 이미지를 내려받아 직접 읽는다. 사실만 쓰고 지어내지 않는다.
-3. **전 호 정리** — `images/`의 전 호 기사 사진·썸네일·쇼츠 영상/포스터를 지운다. 남기는 것: `kjicon.png`, `top01.png`, `top.png`.
+3. **전 호 정리** — `images/`의 전 호 기사 사진·썸네일·쇼츠 영상/포스터를 지운다. 남기는 것: `kjicon.png`, `top01.png`, `top.png`, `hanamnow.png`.
 4. **이미지 저장** — `images/MMDDnn.jpg` (예: 111001, 111002…), 가로 최대 1200px. 사진을 쓰는 곳은 현장일지·공약이행·공공기관 포스터뿐이다 (**언론보도·하남 지역 주요 뉴스는 사진 없음**). 공유 썸네일 `images/thumbnail-MMDD.jpg` 1200×630 (대표 사진을 잘라서).
 5. **본문 교체** — 섹션 1~4 카드만 바꾼다. 섹션 5(달력)와 스크립트·CSS는 그대로 둔다.
 6. **머리 정보 갱신** — 배너 아래 `NN호 | YYYY년 M월 D일 발행`, `top01.png?v=MMDD`, og/twitter 이미지 `thumbnail-MMDD.jpg?v=YYYYMMDD01` (5곳 모두). **`og:url`은 `그날 주소/?NN`(NN=호수, 예: `.../news_letter_02/?83`)로 바꾼다** — 텔레그램·카카오톡은 같은 주소의 미리보기를 캐시해서, 3주소 순환으로 주소를 다시 쓰면 지난 호 사진이 나온다 (2026-11-19 사용자 요청).
@@ -164,8 +166,79 @@ otation.json`에 적는다.
 ## 5. 고정 요소 (매호 그대로 유지)
 
 - 상단 배너 `images/top01.png` (onerror → `top.png`), 오른쪽 아래 작은 호수·발행일 표시
+- **지금의 하남 배너** (2026-11-30): 목차(`.toc`) 바로 아래, 섹션 1 앞. 짙은 청록 `#0a4f4a` 상자 한 칸 — 로고 `images/hanamnow.png`(고정 자산) + 제목 '지금의 **하남**' 오른쪽에 민트색 알약 버튼 **'바로가기 (→)'**(글씨와 동그란 화살표가 한 버튼, 화살표가 살짝 움직여 클릭 유도, 마우스를 올리면 흰색으로) / '하남시 실시간 생활상황판 · **이광재 의원실** 운영' / 맨 아래 작은 흐린 글씨(투명도 0.5) '날씨 · 교통 · 의료 · 전기차 충전소 현황 · 교산·감일 분양공고' — 이 중 **'교산·감일 분양공고'만 노란색 `#fcd34d` 굵게** 강조(2026-11-30 사용자 요청). 상자 전체가 https://hanamnow.com/ 링크. 자리를 적게 차지하게(칸 나눈 바로가기 금지), 이모티콘 없이. 블록 안의 `<style>`까지 **통째로** 매호 그대로 둔다:
+  ```html
+  <!-- [고정] 지금의 하남 배너 (목차 바로 아래, 매호 유지 · 2026-11-30 사용자 요청 · 아래 style 포함 통째로 유지) -->
+  <style>
+    .hn-box { margin: 0 0 28px; background: #0a4f4a; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(10, 79, 74, 0.22); }
+    .hn-head { display: flex; align-items: center; gap: 14px; padding: 15px 18px; text-decoration: none; }
+    .hn-head img { width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0; display: block; }
+    .hn-text { display: block; flex: 1; min-width: 0; text-align: left; line-height: 1.35; word-break: keep-all; }
+    .hn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+    .hn-title { display: block; font-size: 1.45rem; color: #99f6e4; letter-spacing: -0.5px; }
+    .hn-title b { color: #ffffff; font-weight: 800; }
+    .hn-sub { display: block; font-size: 0.9rem; color: #b9e3dc; margin-top: 2px; }
+    .hn-sub b { color: #ffffff; }
+    .hn-sub span { white-space: nowrap; }
+    .hn-tags { display: block; font-size: 0.74rem; color: rgba(255, 255, 255, 0.5); margin-top: 5px; letter-spacing: -0.1px; }
+    .hn-tags .hn-hot { color: #fcd34d; font-weight: 700; }
+    .hn-tags span { white-space: nowrap; }
+    .hn-go { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 9px 12px 9px 15px; border-radius: 999px; background: #99f6e4; color: #0a4f4a; font-size: 0.88rem; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); transition: background 0.15s, transform 0.15s; }
+    .hn-go i { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #0a4f4a; color: #99f6e4; font-style: normal; font-size: 0.8rem; line-height: 1; animation: hn-nudge 1.8s ease-in-out infinite; }
+    .hn-head:hover .hn-go { background: #ffffff; transform: translateY(-1px); }
+    .hn-head:active .hn-go { transform: translateY(1px); box-shadow: none; }
+    @keyframes hn-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(3px); } }
+    @media (prefers-reduced-motion: reduce) { .hn-go i { animation: none; } }
+    @media (max-width: 380px) { .hn-go { padding: 7px 9px 7px 12px; font-size: 0.82rem; } }
+  </style>
+  <div class="hn-box hanamnow-banner">
+    <a class="hn-head" href="https://hanamnow.com/" target="_blank" rel="noopener" title="지금의 하남 — 하남시 실시간 생활상황판 열기">
+      <img src="images/hanamnow.png" alt="지금의 하남 로고">
+      <span class="hn-text">
+        <span class="hn-top"><span class="hn-title">지금의 <b>하남</b></span><span class="hn-go">바로가기 <i>→</i></span></span>
+        <span class="hn-sub"><span>하남시 실시간 생활상황판 ·</span> <span><b>이광재 의원실</b> 운영</span></span>
+        <span class="hn-tags"><span>날씨 · 교통 · 의료 ·</span> <span>전기차 충전소 현황 ·</span> <span class="hn-hot">교산·감일 분양공고</span></span>
+      </span>
+    </a>
+  </div>
+  ```
 - 이광재 섹션 타이틀 **스티키 헤더** + 하단 동그란 **맨위로 버튼**(누르면 고정 해제)
 - 공약이행·정책반영 도장 CSS·SVG 잉크 필터·도장 스크립트 (두 카드가 없어도 둔다)
+- **복지 길잡이 배너** (2026-11-30 사용자 요청): **공공기관 소식지(섹션 4) 바로 위**에 매호 고정. 취지는 '받을 수 있는 정부·지자체 복지를 신청 기한 때문에 놓치지 말라'. 연한 민트 `#f0fdfa` 상자 + 왼쪽 짙은 청록 띠, 제목 '받을 수 있는 복지, **신청 기한**(주황 `#c2410c`) 놓치지 마세요', 설명 '하남시·경기도·정부 혜택을 마감이 가까운 순서로… 로그인 없이 30초', 작은 흐린 글씨 '정부24 공공서비스 정보 기준 · 입력한 내용은 저장하지 않습니다', 청록 알약 버튼 '내 혜택 찾기 (→)'(휴대폰에서는 버튼이 한 줄 전체). 상자 전체가 https://hanamnow.com/bokji 링크. 문구는 사이트에 적힌 사실만 쓴다. 블록 안의 `<style>`까지 **통째로** 유지 (화살표 움직임 `hn-nudge`는 지금의 하남 배너 style에 있으니 두 배너를 함께 둔다):
+  ```html
+  <!-- [고정] 복지 길잡이 배너 (공공기관 소식지 바로 위, 매호 유지 · 2026-11-30 사용자 요청 · 아래 style 포함 통째로 유지) -->
+  <style>
+    .bj-box, .bj-box * { box-sizing: border-box; }
+    .bj-box { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 34px 0 24px; padding: 18px 20px; background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid #0a4f4a; border-radius: 14px; text-decoration: none; color: #1f2d2b; transition: box-shadow 0.15s, transform 0.15s; }
+    .bj-box:hover { box-shadow: 0 6px 18px rgba(10, 79, 74, 0.14); transform: translateY(-1px); }
+    .bj-text { flex: 1 1 260px; min-width: 0; text-align: left; word-break: keep-all; line-height: 1.45; }
+    .bj-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; color: #0f766e; letter-spacing: 0.2px; margin-bottom: 3px; }
+    .bj-title { display: block; font-size: 1.28rem; font-weight: 800; color: #0a4f4a; letter-spacing: -0.5px; }
+    .bj-title em { font-style: normal; color: #c2410c; }
+    .bj-sub { display: block; font-size: 0.9rem; color: #3f5753; margin-top: 4px; }
+    .bj-sub b { color: #0a4f4a; }
+    .bj-note { display: block; font-size: 0.74rem; color: rgba(31, 45, 43, 0.5); margin-top: 6px; }
+    .bj-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; padding: 11px 14px 11px 18px; border-radius: 999px; background: #0a4f4a; color: #ffffff; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); transition: background 0.15s; }
+    .bj-go i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #99f6e4; color: #0a4f4a; font-style: normal; font-size: 0.85rem; line-height: 1; animation: hn-nudge 1.8s ease-in-out infinite; }
+    .bj-box:hover .bj-go { background: #0f766e; }
+    @media (prefers-reduced-motion: reduce) { .bj-go i { animation: none; } }
+    @media (max-width: 600px) {
+      .bj-box { padding: 15px 14px 14px; gap: 12px; margin-bottom: 4px; }
+      .bj-title { font-size: 1.15rem; }
+      .bj-go { width: 100%; padding: 12px 14px; }
+    }
+  </style>
+  <a class="bj-box" href="https://hanamnow.com/bokji" target="_blank" rel="noopener" title="복지 길잡이 — 나에게 맞는 복지제도 찾기 (지금의 하남)">
+    <span class="bj-text">
+      <span class="bj-eyebrow">지금의 하남 · 복지 길잡이</span>
+      <span class="bj-title">받을 수 있는 복지, <em>신청 기한</em> 놓치지 마세요</span>
+      <span class="bj-sub">하남시·경기도·정부 혜택을 <b>마감이 가까운 순서</b>로 정리해 드립니다. 빈칸만 채우면 <b>로그인 없이 30초</b>.</span>
+      <span class="bj-note">정부24 공공서비스 정보 기준 · 입력한 내용은 저장하지 않습니다</span>
+    </span>
+    <span class="bj-go">내 혜택 찾기 <i>→</i></span>
+  </a>
+  ```
+- **휴대폰 가로폭 넓게 쓰기** (2026-11-30 사용자 요청): CSS `/* ---- 휴대폰 가로폭 넓게 쓰기` 블록(600px 이하) — 바깥 여백 5px, 카드 안 흰 요약 상자(`.summary`·`.flex-summary`)를 휴대폰에서만 풀어 글이 화면 폭의 약 91%를 쓴다. PC는 그대로. 매호 유지, 다시 여백을 늘리지 않는다.
 - 이미지 클릭 확대 모달, `playNewsletterVideo()` (이광재TV 영상 id에 맞춤)
 - 달력 CSS·섹션 마크업·달력 스크립트, `EVENTS-DATA` 표시
 - **GoatCounter 방문 통계** `</body>` 바로 앞: `<script data-goatcounter="https://hanamnews.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` (통계: https://hanamnews.goatcounter.com)
